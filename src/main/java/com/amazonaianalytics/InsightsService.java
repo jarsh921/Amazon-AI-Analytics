@@ -1,6 +1,5 @@
 package com.amazonaianalytics;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 import com.keepa.api.backend.KeepaAPI;
@@ -41,7 +40,8 @@ public class InsightsService {
     this.keepaAPI = new KeepaAPI(KEEPA_API_KEY);
   }
 
-  public ArrayList<String> doAnalysis(String asin, String url) throws InterruptedException {
+  public ArrayList<String> doAnalysis(String asin, String url, String name) throws InterruptedException {
+    logger.info(name + " requesting analysis for " + asin);
     Request r = Request.getProductRequest(AmazonLocale.US, 30, 100, asin);
     ArrayList<String> html = new ArrayList<>();
     AtomicBoolean done = new AtomicBoolean(false);
@@ -60,8 +60,9 @@ public class InsightsService {
                             ));
                     logger.info(response.getResult().getOutput().getText());
                     html.add(response.getResult().getOutput().getText());
-                  } catch (JsonProcessingException e) {
-                    throw new RuntimeException(e);
+                  } catch (Exception e) {
+                    html.add(e.getMessage());
+                    done.set(true);
                   }
                 }
               } else {
