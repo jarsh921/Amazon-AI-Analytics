@@ -31,7 +31,6 @@ public class InsightsService {
             .apiKey(OPENAI_API_KEY)
             .build();
     OpenAiChatOptions openAiChatOptions = OpenAiChatOptions.builder()
-            .temperature(0.0)
             .model(OPENAI_MODEL)
             .build();
     this.chatModel = OpenAiChatModel.builder()

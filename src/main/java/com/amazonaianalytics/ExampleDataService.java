@@ -24,5 +24,21 @@ public class ExampleDataService {
       user1.setPassword("test");
       this.userService.save(user1);
     }
+    Optional<User> userCheck2 = userService.getUserByEmail("fieldsofprofit@test.com");
+    if (userCheck2.isEmpty()) {
+      User user1 = new User();
+      user1.setEmailAddress("fieldsofprofit@test.com");
+      user1.setPassword("warner");
+      this.userService.save(user1);
+
+    }
+    Optional<User> userCheck3 = userService.getUserByEmail("amzpilots@test.com");
+    if (userCheck3.isEmpty()) {
+      User user1 = new User();
+      user1.setEmailAddress("amzpilots@test.com");
+      user1.setPassword("alex");
+      this.userService.save(user1);
+
+    }
   }
 }
